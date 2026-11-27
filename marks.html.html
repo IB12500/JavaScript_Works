@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARKS VERIFIER</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding-top: 80px; background:rgb(243, 243, 235),gray,lightblue,pink,orange; }
+    .box { background: rgb(248, 248, 244); width: 420px; max-width: 90%; margin: auto; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgb(174, 125, 95); }
+    button { padding: 12px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 6px; background:rgb(167, 94, 42); color:rgb(219, 219, 201); }
+    #output { margin-top: 20px; text-align: left; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Marks verifier.</h1>
+    <p>Click the button below to check whether marks are equal and even or odd.</p>
+    <button onclick="checkMarks()">Insert Marks.</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function checkMarks() {
+      const mark1 = Number(prompt("Enter the first mark:"));
+      const mark2 = Number(prompt("Enter the second mark:"));
+
+      let result = "";
+
+      // Compare using === and >
+      if (mark1 === mark2) {
+        result += "The two marks are equal.<br>";
+      } else if (mark1 > mark2) {
+        result += "The first mark is higher than the second mark.<br>";
+      } else {
+        result += "The second mark is higher than the first mark.<br>";
+      }
+
+      // Check even numbers using & 1
+      const firstEven = (mark1 & 1) === 0;
+      const secondEven = (mark2 & 1) === 0;
+
+      result += "First mark (" + mark1 + ") is " +
+                (firstEven ? "even." : "odd.") + "<br>";
+
+      result += "Second mark (" + mark2 + ") is " +
+                (secondEven ? "even." : "odd.");
+
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+</body>
+</html>
